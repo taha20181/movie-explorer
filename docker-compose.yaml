@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./movie-be
+      dockerfile: Dockerfile
+    container_name: movie-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./movie-be:/app
+    env_file:
+      - ./movie-be/.env
+    networks:
+      - movie-network
+
+  frontend:
+    build:
+      context: ./movie-fe
+      dockerfile: Dockerfile
+      args:
+        VITE_BACKEND_URL: http://127.0.0.1:8000/api
+    container_name: movie-frontend
+    ports:
+      - "5173:80"
+    volumes:
+      - ./movie-fe:/app
+      - /app/node_modules
+    environment:
+      VITE_BACKEND_URL: http://127.0.0.1:8000/api
+    depends_on:
+      - backend
+    networks:
+      - movie-network
+
+networks:
+  movie-network:
+    driver: bridge
