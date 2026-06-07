@@ -1,7 +1,6 @@
 import sys
 import os
 
-# Ensure the 'app' module can be found
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from app.db import SessionLocal, engine
@@ -23,21 +22,17 @@ def run_seed():
         # --- Create Directors ---
         nolan = models.Director(name="Christopher Nolan")
         villeneuve = models.Director(name="Denis Villeneuve")
-        gerwig = models.Director(name="Greta Gerwig")
         
         # --- Create Actors ---
         leo = models.Actor(name="Leonardo DiCaprio")
         matthew = models.Actor(name="Matthew McConaughey")
         timothee = models.Actor(name="Timothée Chalamet")
         zendaya = models.Actor(name="Zendaya")
-        margot = models.Actor(name="Margot Robbie")
-        ryan = models.Actor(name="Ryan Gosling")
         
         # --- Create Genres ---
         scifi = models.Genre(name="Sci-Fi")
         action = models.Genre(name="Action")
         drama = models.Genre(name="Drama")
-        comedy = models.Genre(name="Comedy")
         adventure = models.Genre(name="Adventure")
 
         # --- Create Movies ---
@@ -72,16 +67,6 @@ def run_seed():
                 director=villeneuve,
                 actors=[timothee, zendaya],
                 genres=[scifi, adventure]
-            ),
-            models.Movie(
-                title="Barbie",
-                release_year="2023",
-                rating=7.0,
-                overview="A surprisingly deep, hilarious, and visually vibrant film.",
-                thumbnail="https://image.tmdb.org/t/p/w500/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg",
-                director=gerwig,
-                actors=[margot, ryan],
-                genres=[comedy, adventure]
             )
         ]
 
